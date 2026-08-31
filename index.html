@@ -14,23 +14,15 @@
 <div id="heart-field" aria-hidden="true"></div>
 
 <header class="hero">
-  <div class="hero-decor" aria-hidden="true">
-    <span class="polaroid polaroid-1"><span class="polaroid-photo polaroid-photo--a">✈️</span></span>
-    <span class="polaroid polaroid-2"><span class="polaroid-photo polaroid-photo--b">🤍</span></span>
-    <span class="polaroid polaroid-3"><span class="polaroid-photo polaroid-photo--c">📍</span></span>
-  </div>
-
   <p class="hero-eyebrow">Someday With You</p>
   <h1 class="hero-title">우리의 버킷리스트</h1>
   <p class="hero-subtitle">언젠가 함께 하나씩 채워가고 싶은 것들 🤍</p>
 
   <div class="progress-wrap" aria-live="polite">
-    <p class="progress-caption">우리의 추억</p>
-    <p class="progress-count">♡ <span id="overall-count">0</span>개 완료</p>
     <div class="progress-track">
       <div class="progress-fill" id="overall-fill"></div>
     </div>
-    <p class="progress-meta"><span id="overall-percent">0</span>% · 총 <span id="overall-total">52</span>개</p>
+    <p class="progress-meta"><span id="overall-count">0</span> / <span id="overall-total">52</span> 완료 · <span id="overall-percent">0</span>%</p>
   </div>
 </header>
 
@@ -108,90 +100,74 @@
     <ul class="bucket-list destination-grid">
       <li class="bucket-item destination-card">
         <input type="checkbox" id="item-47">
-        <label for="item-47">
-          <span class="dest-thumb dest-thumb--japan"><span class="dest-flag">🇯🇵</span></span>
-          <span class="dest-body">
-            <span class="dest-name">Japan</span>
-            <span class="dest-desc">도쿄·오사카 같이 여행하기</span>
-            <span class="dest-status"><span class="dest-status-todo">♡ 언젠가 같이 가기</span><span class="dest-status-done">✓ 다녀왔어요</span></span>
-          </span>
+        <label for="item-47" class="dest-card--japan">
+          <span class="dest-flag">🇯🇵</span>
+          <span class="dest-name">Japan</span>
+          <span class="dest-desc">도쿄·오사카 같이 여행하기</span>
+          <span class="dest-badge">✓ 다녀왔어요</span>
         </label>
       </li>
       <li class="bucket-item destination-card">
         <input type="checkbox" id="item-46">
-        <label for="item-46">
-          <span class="dest-thumb dest-thumb--vancouver"><span class="dest-flag">🇨🇦</span></span>
-          <span class="dest-body">
-            <span class="dest-name">Vancouver</span>
-            <span class="dest-desc">내가 좋아했던 곳 같이 돌아보기</span>
-            <span class="dest-status"><span class="dest-status-todo">♡ 언젠가 같이 가기</span><span class="dest-status-done">✓ 다녀왔어요</span></span>
-          </span>
+        <label for="item-46" class="dest-card--vancouver">
+          <span class="dest-flag">🇨🇦</span>
+          <span class="dest-name">Vancouver</span>
+          <span class="dest-desc">내가 좋아했던 곳 같이 돌아보기</span>
+          <span class="dest-badge">✓ 다녀왔어요</span>
         </label>
       </li>
       <li class="bucket-item destination-card">
         <input type="checkbox" id="item-52">
-        <label for="item-52">
-          <span class="dest-thumb dest-thumb--london"><span class="dest-flag">🇬🇧</span></span>
-          <span class="dest-body">
-            <span class="dest-name">London</span>
-            <span class="dest-desc">런던 같이 여행하기</span>
-            <span class="dest-status"><span class="dest-status-todo">♡ 언젠가 같이 가기</span><span class="dest-status-done">✓ 다녀왔어요</span></span>
-          </span>
+        <label for="item-52" class="dest-card--london">
+          <span class="dest-flag">🇬🇧</span>
+          <span class="dest-name">London</span>
+          <span class="dest-desc">런던 같이 여행하기</span>
+          <span class="dest-badge">✓ 다녀왔어요</span>
         </label>
       </li>
       <li class="bucket-item destination-card">
         <input type="checkbox" id="item-51">
-        <label for="item-51">
-          <span class="dest-thumb dest-thumb--guam"><span class="dest-flag">🇬🇺</span></span>
-          <span class="dest-body">
-            <span class="dest-name">Guam</span>
-            <span class="dest-desc">리조트에서 여유롭게 휴양하기</span>
-            <span class="dest-status"><span class="dest-status-todo">♡ 언젠가 같이 가기</span><span class="dest-status-done">✓ 다녀왔어요</span></span>
-          </span>
+        <label for="item-51" class="dest-card--guam">
+          <span class="dest-flag">🇬🇺</span>
+          <span class="dest-name">Guam</span>
+          <span class="dest-desc">리조트에서 여유롭게 휴양하기</span>
+          <span class="dest-badge">✓ 다녀왔어요</span>
         </label>
       </li>
       <li class="bucket-item destination-card">
         <input type="checkbox" id="item-50">
-        <label for="item-50">
-          <span class="dest-thumb dest-thumb--elnido"><span class="dest-flag">🇵🇭</span></span>
-          <span class="dest-body">
-            <span class="dest-name">El Nido</span>
-            <span class="dest-desc">섬 투어하고 에메랄드빛 바다 즐기기</span>
-            <span class="dest-status"><span class="dest-status-todo">♡ 언젠가 같이 가기</span><span class="dest-status-done">✓ 다녀왔어요</span></span>
-          </span>
+        <label for="item-50" class="dest-card--elnido">
+          <span class="dest-flag">🇵🇭</span>
+          <span class="dest-name">El Nido</span>
+          <span class="dest-desc">섬 투어하고 에메랄드빛 바다 즐기기</span>
+          <span class="dest-badge">✓ 다녀왔어요</span>
         </label>
       </li>
       <li class="bucket-item destination-card">
         <input type="checkbox" id="item-53">
-        <label for="item-53">
-          <span class="dest-thumb dest-thumb--switzerland"><span class="dest-flag">🇨🇭</span></span>
-          <span class="dest-body">
-            <span class="dest-name">Switzerland</span>
-            <span class="dest-desc">알프스 마을 구경하고 산맥 올라가서 풍경 보기</span>
-            <span class="dest-status"><span class="dest-status-todo">♡ 언젠가 같이 가기</span><span class="dest-status-done">✓ 다녀왔어요</span></span>
-          </span>
+        <label for="item-53" class="dest-card--switzerland">
+          <span class="dest-flag">🇨🇭</span>
+          <span class="dest-name">Switzerland</span>
+          <span class="dest-desc">알프스 마을 구경하고 산맥 올라가서 풍경 보기</span>
+          <span class="dest-badge">✓ 다녀왔어요</span>
         </label>
       </li>
       <li class="bucket-item destination-card">
         <input type="checkbox" id="item-49">
-        <label for="item-49">
-          <span class="dest-thumb dest-thumb--newyork"><span class="dest-flag">🇺🇸</span></span>
-          <span class="dest-body">
-            <span class="dest-name">New York</span>
-            <span class="dest-desc">크리스마스 시즌에 같이 가보기</span>
-            <span class="dest-status"><span class="dest-status-todo">♡ 언젠가 같이 가기</span><span class="dest-status-done">✓ 다녀왔어요</span></span>
-          </span>
+        <label for="item-49" class="dest-card--newyork">
+          <span class="dest-flag">🇺🇸</span>
+          <span class="dest-name">New York</span>
+          <span class="dest-desc">크리스마스 시즌에 같이 가보기</span>
+          <span class="dest-badge">✓ 다녀왔어요</span>
         </label>
       </li>
       <li class="bucket-item destination-card">
         <input type="checkbox" id="item-48">
-        <label for="item-48">
-          <span class="dest-thumb dest-thumb--jeju"><span class="dest-flag">🇰🇷</span></span>
-          <span class="dest-body">
-            <span class="dest-name">Jeju</span>
-            <span class="dest-desc">렌터카 타고 드라이브 여행하기</span>
-            <span class="dest-status"><span class="dest-status-todo">♡ 언젠가 같이 가기</span><span class="dest-status-done">✓ 다녀왔어요</span></span>
-          </span>
+        <label for="item-48" class="dest-card--jeju">
+          <span class="dest-flag">🇰🇷</span>
+          <span class="dest-name">Jeju</span>
+          <span class="dest-desc">렌터카 타고 드라이브 여행하기</span>
+          <span class="dest-badge">✓ 다녀왔어요</span>
         </label>
       </li>
     </ul>
