@@ -335,7 +335,7 @@ main {
   100% { transform: translate(var(--bx, 20px), calc(-50% + var(--by, -50px))) scale(1.05); opacity: 0; }
 }
 
-/* ---------- destination photo cards (travel) ---------- */
+/* ---------- destination cards (travel) ---------- */
 .destination-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -343,102 +343,95 @@ main {
 }
 
 .destination-card label {
-  position: relative;
-  min-height: 200px;
-  padding: 18px;
-  border-radius: 20px;
-  overflow: hidden;
-  display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  align-items: stretch;
   gap: 0;
-  border: none;
-  background-size: cover;
-  background-position: center;
-  color: #fff;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 22px;
 }
 
-.destination-card label::after {
+.dest-thumb {
+  position: relative;
+  height: 120px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  background-size: cover;
+  background-position: center;
+}
+
+.dest-thumb::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(24, 16, 14, 0) 32%, rgba(24, 16, 14, 0.74));
-  transition: background 0.25s ease;
+  background: linear-gradient(180deg, rgba(30, 20, 15, 0.32), rgba(30, 20, 15, 0) 45%);
 }
 
-.destination-card label > * {
-  position: relative;
-  z-index: 1;
-}
-
-.dest-card--japan { background-image: url('assets/travel/japan.jpg'); background-color: #2c3f63; }
-.dest-card--vancouver { background-image: url('assets/travel/vancouver.jpg'); background-color: #5f8794; }
-.dest-card--london { background-image: url('assets/travel/london.jpg'); background-color: #6f6790; }
-.dest-card--guam { background-image: url('assets/travel/guam.jpg'); background-color: #3f87a0; }
-.dest-card--elnido { background-image: url('assets/travel/elnido.jpg'); background-color: #2f8394; }
-.dest-card--switzerland { background-image: url('assets/travel/switzerland.jpg'); background-color: #6f9484; }
-.dest-card--newyork { background-image: url('assets/travel/newyork.jpg'); background-color: #9a6a56; }
-.dest-card--jeju { background-image: url('assets/travel/jeju.jpg'); background-color: #79a068; }
+.dest-thumb--japan { background-color: #eca199; background-image: url('assets/travel/japan.jpg'); }
+.dest-thumb--vancouver { background-color: #8fb7c4; background-image: url('assets/travel/vancouver.jpg'); }
+.dest-thumb--london { background-color: #a49ac0; background-image: url('assets/travel/london.jpg'); }
+.dest-thumb--guam { background-color: #74b7cd; background-image: url('assets/travel/guam.jpg'); }
+.dest-thumb--elnido { background-color: #4fb3c4; background-image: url('assets/travel/elnido.jpg'); }
+.dest-thumb--switzerland { background-color: #a4c9b7; background-image: url('assets/travel/switzerland.jpg'); }
+.dest-thumb--newyork { background-color: #cf9a86; background-image: url('assets/travel/newyork.jpg'); }
+.dest-thumb--jeju { background-color: #a9cf98; background-image: url('assets/travel/jeju.jpg'); }
 
 .dest-flag {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  font-size: 18px;
-  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.4));
+  position: relative;
+  z-index: 1;
+  margin: 10px 0 0 10px;
+  font-size: 17px;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.35));
+}
+
+.dest-body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
 }
 
 .dest-name {
-  display: block;
   font-family: 'Gowun Batang', serif;
   font-weight: 700;
-  font-size: 20px;
-  color: #fff;
-  letter-spacing: 0.01em;
+  font-size: 16px;
+  color: var(--ink);
 }
 
 .dest-desc {
-  display: block;
-  margin-top: 4px;
   font-size: 12.5px;
-  color: rgba(255, 255, 255, 0.9);
-  line-height: 1.45;
+  color: var(--ink-soft);
+  line-height: 1.4;
+  min-height: 2.6em;
 }
 
-.dest-badge { display: none; }
-
-.destination-card input[type="checkbox"]:checked ~ label::after {
-  background: linear-gradient(180deg, rgba(24, 16, 14, 0.2), rgba(24, 16, 14, 0.68));
-}
-
-.destination-card input[type="checkbox"]:checked ~ label .dest-badge {
-  display: inline-block;
-  align-self: flex-start;
-  margin-top: 10px;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.92);
+.dest-status {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 600;
   color: var(--pink-strong);
-  font-size: 11px;
-  font-weight: 700;
 }
 
-.destination-card input[type="checkbox"]:focus-visible ~ label {
-  outline: 2px solid var(--pink-strong);
-  outline-offset: 2px;
-}
+.dest-status-done { display: none; }
+
+.bucket-item input[type="checkbox"]:checked ~ label .dest-status-todo { display: none; }
+.bucket-item input[type="checkbox"]:checked ~ label .dest-status-done { display: inline; }
+.bucket-item input[type="checkbox"]:checked ~ label .dest-name,
+.bucket-item input[type="checkbox"]:checked ~ label .dest-desc { color: var(--ink-soft); }
+.bucket-item input[type="checkbox"]:checked ~ label .dest-thumb { filter: saturate(0.7) brightness(1.02); }
 
 .add-destination-card {
-  margin-top: 24px;
+  margin-top: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 18px;
+  padding: 16px;
   border: 1.5px dashed var(--pink);
-  border-radius: 18px;
+  border-radius: 22px;
   color: var(--ink-soft);
-  font-size: 13px;
+  font-size: 13.5px;
   text-align: center;
 }
 
