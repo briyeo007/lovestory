@@ -4,104 +4,172 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Someday With You 💕</title>
+<meta name="description" content="Someday With You · 우리의 버킷리스트. 언젠가 함께 하나씩 채워가고 싶은 연애, 장소, 여행, 일상, 미래의 이야기.">
+<meta name="theme-color" content="#FFF9F5">
+<link rel="canonical" href="https://www.somedaywithyou.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.somedaywithyou.com/">
+<meta property="og:title" content="Someday With You 💕">
+<meta property="og:description" content="우리의 버킷리스트 · 언젠가 함께 하나씩 채워가고 싶은 것들 🤍">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 29'%3E%3Cpath fill='%23D88C9A' d='M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+<svg width="0" height="0" class="svg-defs" aria-hidden="true" focusable="false">
+  <symbol id="i-heart" viewBox="0 0 32 29"><path d="M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z"/></symbol>
+</svg>
+
 <div id="heart-field" aria-hidden="true"></div>
 
-<header class="hero">
-  <p class="hero-eyebrow">Someday With You</p>
-  <h1 class="hero-title">우리의 버킷리스트</h1>
-  <p class="hero-subtitle">언젠가 함께 하나씩 채워가고 싶은 것들 🤍</p>
+<header class="hero" id="top">
+  <div class="hero-decor" aria-hidden="true">
+    <span class="hero-glow hero-glow--a"></span>
+    <span class="hero-glow hero-glow--b"></span>
+    <span class="hero-ring"></span>
+  </div>
 
-  <div class="progress-wrap" aria-live="polite">
-    <div class="progress-track">
-      <div class="progress-fill" id="overall-fill"></div>
+  <div class="hero-inner">
+    <h1 class="hero-title">
+      <span class="hero-script">Someday <em>With</em> You</span>
+      <span class="hero-divider" aria-hidden="true"><svg class="hero-divider-heart"><use href="#i-heart"/></svg></span>
+      <span class="hero-title-ko">우리의 버킷리스트</span>
+    </h1>
+    <p class="hero-subtitle">언젠가 함께 하나씩 채워가고 싶은 것들 🤍</p>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#list">버킷리스트 보기</a>
+      <a class="btn btn-ghost" href="#memories">우리의 추억</a>
     </div>
-    <p class="progress-meta"><span id="overall-count">0</span> / <span id="overall-total">52</span> 완료 · <span id="overall-percent">0</span>%</p>
+
+    <div class="progress-card" aria-live="polite">
+      <div class="progress-head">
+        <span class="progress-label">Our Progress</span>
+        <span class="progress-percent"><span id="overall-percent">0</span>%</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-label="전체 버킷리스트 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="progress-fill" id="overall-fill"></div>
+      </div>
+      <p class="progress-meta"><span id="overall-count">0</span> / <span id="overall-total">52</span> 완료</p>
+    </div>
   </div>
 </header>
 
-<nav class="quick-nav" id="quick-nav">
-  <a href="#love" data-target="love"><span>💕</span>연애</a>
-  <a href="#places" data-target="places"><span>🎨</span>장소</a>
-  <a href="#travel" data-target="travel"><span>✈️</span>여행</a>
-  <a href="#daily" data-target="daily"><span>🏠</span>일상</a>
-  <a href="#future" data-target="future"><span>🌱</span>미래</a>
+<nav class="filter-bar" id="quick-nav" aria-label="카테고리 필터">
+  <div class="filter-scroll">
+    <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">전체<span class="chip-count" data-count="all"></span></button>
+    <button type="button" class="filter-chip" data-filter="love" aria-pressed="false"><span aria-hidden="true">💕</span>연애<span class="chip-count" data-count="love"></span></button>
+    <button type="button" class="filter-chip" data-filter="places" aria-pressed="false"><span aria-hidden="true">🎨</span>장소<span class="chip-count" data-count="places"></span></button>
+    <button type="button" class="filter-chip" data-filter="travel" aria-pressed="false"><span aria-hidden="true">✈️</span>여행<span class="chip-count" data-count="travel"></span></button>
+    <button type="button" class="filter-chip" data-filter="daily" aria-pressed="false"><span aria-hidden="true">🏠</span>일상<span class="chip-count" data-count="daily"></span></button>
+    <button type="button" class="filter-chip" data-filter="future" aria-pressed="false"><span aria-hidden="true">🌱</span>미래<span class="chip-count" data-count="future"></span></button>
+  </div>
 </nav>
 
-<main>
+<main id="list">
 
-  <section class="category" id="love" data-section>
-    <div class="category-header">
-      <h2><span class="cat-emoji">💕</span> 같이 해보고 싶은 연애</h2>
-      <p class="cat-progress"><span class="done">0</span>/<span class="total">13</span> 완료</p>
+  <div class="list-intro container">
+    <div>
+      <p class="eyebrow">The List</p>
+      <h2 class="list-title">Our Bucket List</h2>
+    </div>
+    <div class="status-toggle" role="group" aria-label="완료 상태 보기">
+      <button type="button" data-status="all" aria-pressed="true">전체</button>
+      <button type="button" data-status="todo" aria-pressed="false">남은 것</button>
+      <button type="button" data-status="done" aria-pressed="false">완료</button>
+    </div>
+  </div>
+
+  <section class="category container" id="love" data-section data-label="연애" data-emoji="💕">
+    <div class="category-header reveal">
+      <div class="category-heading">
+        <p class="eyebrow"><span class="cat-no">01</span>Love</p>
+        <h2><span class="cat-emoji" aria-hidden="true">💕</span> 같이 해보고 싶은 연애</h2>
+      </div>
+      <div class="cat-progress-wrap">
+        <p class="cat-progress"><span class="done">0</span>/<span class="total">13</span> 완료</p>
+        <span class="cat-bar" aria-hidden="true"><span class="cat-bar-fill"></span></span>
+      </div>
     </div>
     <ul class="bucket-list">
-      <li class="bucket-item"><input type="checkbox" id="item-0"><label for="item-0"><svg class="heart-icon" viewBox="0 0 32 29"><path d="M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z"/></svg><span class="txt">연인 사진 예쁘게 찍기</span></label></li>
-      <li class="bucket-item"><input type="checkbox" id="item-1"><label for="item-1"><svg class="heart-icon" viewBox="0 0 32 29"><path d="M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z"/></svg><span class="txt">커플 케이스 맞추기</span></label></li>
-      <li class="bucket-item"><input type="checkbox" id="item-2"><label for="item-2"><svg class="heart-icon" viewBox="0 0 32 29"><path d="M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z"/></svg><span class="txt">주말에 둘이 드라이브 가기</span></label></li>
-      <li class="bucket-item"><input type="checkbox" id="item-3"><label for="item-3"><svg class="heart-icon" viewBox="0 0 32 29"><path d="M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z"/></svg><span class="txt">맛집 찾아다니기</span></label></li>
-      <li class="bucket-item"><input type="checkbox" id="item-4"><label for="item-4"><svg class="heart-icon" viewBox="0 0 32 29"><path d="M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z"/></svg><span class="txt">예쁜 카페 같이 다니기</span></label></li>
-      <li class="bucket-item"><input type="checkbox" id="item-5"><label for="item-5"><svg class="heart-icon" viewBox="0 0 32 29"><path d="M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z"/></svg><span class="txt">보고 싶은 영화 생기면 같이 영화관 가기</span></label></li>
-      <li class="bucket-item"><input type="checkbox" id="item-6"><label for="item-6"><svg class="heart-icon" viewBox="0 0 32 29"><path d="M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z"/></svg><span class="txt">집에서 같이 영화 보기</span></label></li>
-      <li class="bucket-item"><input type="checkbox" id="item-7"><label for="item-7"><svg class="heart-icon" viewBox="0 0 32 29"><path d="M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z"/></svg><span class="txt">보드게임 같이 하기</span></label></li>
-      <li class="bucket-item"><input type="checkbox" id="item-8"><label for="item-8"><svg class="heart-icon" viewBox="0 0 32 29"><path d="M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z"/></svg><span class="txt">운동 같이 하기</span></label></li>
-      <li class="bucket-item"><input type="checkbox" id="item-9"><label for="item-9"><svg class="heart-icon" viewBox="0 0 32 29"><path d="M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z"/></svg><span class="txt">서로 사진 찍어주면서 추억 남기기</span></label></li>
-      <li class="bucket-item"><input type="checkbox" id="item-10"><label for="item-10"><svg class="heart-icon" viewBox="0 0 32 29"><path d="M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z"/></svg><span class="txt">기념일·생일에는 특별한 데이트하기</span></label></li>
-      <li class="bucket-item"><input type="checkbox" id="item-11"><label for="item-11"><svg class="heart-icon" viewBox="0 0 32 29"><path d="M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z"/></svg><span class="txt">서로 친구 모임에도 자연스럽게 함께 가기</span></label></li>
-      <li class="bucket-item"><input type="checkbox" id="item-12"><label for="item-12"><svg class="heart-icon" viewBox="0 0 32 29"><path d="M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z"/></svg><span class="txt">오래 만나도 서로 꾸미고 데이트하기</span></label></li>
+      <li class="bucket-item"><input type="checkbox" id="item-0"><label for="item-0"><svg class="heart-icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="txt">연인 사진 예쁘게 찍기</span></label></li>
+      <li class="bucket-item"><input type="checkbox" id="item-1"><label for="item-1"><svg class="heart-icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="txt">커플 케이스 맞추기</span></label></li>
+      <li class="bucket-item"><input type="checkbox" id="item-2"><label for="item-2"><svg class="heart-icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="txt">주말에 둘이 드라이브 가기</span></label></li>
+      <li class="bucket-item"><input type="checkbox" id="item-3"><label for="item-3"><svg class="heart-icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="txt">맛집 찾아다니기</span></label></li>
+      <li class="bucket-item"><input type="checkbox" id="item-4"><label for="item-4"><svg class="heart-icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="txt">예쁜 카페 같이 다니기</span></label></li>
+      <li class="bucket-item"><input type="checkbox" id="item-5"><label for="item-5"><svg class="heart-icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="txt">보고 싶은 영화 생기면 같이 영화관 가기</span></label></li>
+      <li class="bucket-item"><input type="checkbox" id="item-6"><label for="item-6"><svg class="heart-icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="txt">집에서 같이 영화 보기</span></label></li>
+      <li class="bucket-item"><input type="checkbox" id="item-7"><label for="item-7"><svg class="heart-icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="txt">보드게임 같이 하기</span></label></li>
+      <li class="bucket-item"><input type="checkbox" id="item-8"><label for="item-8"><svg class="heart-icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="txt">운동 같이 하기</span></label></li>
+      <li class="bucket-item"><input type="checkbox" id="item-9"><label for="item-9"><svg class="heart-icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="txt">서로 사진 찍어주면서 추억 남기기</span></label></li>
+      <li class="bucket-item"><input type="checkbox" id="item-10"><label for="item-10"><svg class="heart-icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="txt">기념일·생일에는 특별한 데이트하기</span></label></li>
+      <li class="bucket-item"><input type="checkbox" id="item-11"><label for="item-11"><svg class="heart-icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="txt">서로 친구 모임에도 자연스럽게 함께 가기</span></label></li>
+      <li class="bucket-item"><input type="checkbox" id="item-12"><label for="item-12"><svg class="heart-icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="txt">오래 만나도 서로 꾸미고 데이트하기</span></label></li>
     </ul>
   </section>
 
-  <section class="category" id="places" data-section>
-    <div class="category-header">
-      <h2><span class="cat-emoji">🎨</span> 같이 가보고 싶은 곳</h2>
-      <p class="cat-progress"><span class="done">0</span>/<span class="total">15</span> 완료</p>
+  <section class="category container" id="places" data-section data-label="장소" data-emoji="🎨">
+    <div class="category-header reveal">
+      <div class="category-heading">
+        <p class="eyebrow"><span class="cat-no">02</span>Places</p>
+        <h2><span class="cat-emoji" aria-hidden="true">🎨</span> 같이 가보고 싶은 곳</h2>
+      </div>
+      <div class="cat-progress-wrap">
+        <p class="cat-progress"><span class="done">0</span>/<span class="total">15</span> 완료</p>
+        <span class="cat-bar" aria-hidden="true"><span class="cat-bar-fill"></span></span>
+      </div>
     </div>
     <ul class="bucket-list">
-      <li class="bucket-item"><input type="checkbox" id="item-13"><label for="item-13"><svg class="heart-icon" viewBox="0 0 32 29"><path d="M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z"/></svg><span class="txt">국립현대미술관</span></label></li>
-      <li class="bucket-item"><input type="checkbox" id="item-14"><label for="item-14"><svg class="heart-icon" viewBox="0 0 32 29"><path d="M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z"/></svg><span class="txt">경복궁</span></label></li>
-      <li class="bucket-item"><input type="checkbox" id="item-15"><label for="item-15"><svg class="heart-icon" viewBox="0 0 32 29"><path d="M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z"/></svg><span class="txt">창경궁</span></label></li>
-      <li class="bucket-item"><input type="checkbox" id="item-16"><label for="item-16"><svg class="heart-icon" viewBox="0 0 32 29"><path d="M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z"/></svg><span class="txt">한강에서 야경 보면서 산책하기</span></label></li>
-      <li class="bucket-item"><input type="checkbox" id="item-17"><label for="item-17"><svg class="heart-icon" viewBox="0 0 32 29"><path d="M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z"/></svg><span class="txt">어쩌다 산책</span></label></li>
-      <li class="bucket-item"><input type="checkbox" id="item-18"><label for="item-18"><svg class="heart-icon" viewBox="0 0 32 29"><path d="M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z"/></svg><span class="txt">마로니에공원</span></label></li>
-      <li class="bucket-item"><input type="checkbox" id="item-19"><label for="item-19"><svg class="heart-icon" viewBox="0 0 32 29"><path d="M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z"/></svg><span class="txt">노을 예쁜 곳 찾아가서 같이 사진 찍기</span></label></li>
-      <li class="bucket-item"><input type="checkbox" id="item-20"><label for="item-20"><svg class="heart-icon" viewBox="0 0 32 29"><path d="M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z"/></svg><span class="txt">예술가의집</span></label></li>
-      <li class="bucket-item"><input type="checkbox" id="item-21"><label for="item-21"><svg class="heart-icon" viewBox="0 0 32 29"><path d="M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z"/></svg><span class="txt">낙산공원</span></label></li>
-      <li class="bucket-item"><input type="checkbox" id="item-22"><label for="item-22"><svg class="heart-icon" viewBox="0 0 32 29"><path d="M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z"/></svg><span class="txt">남산타워 가서 같이 자물쇠 채우기</span></label></li>
-      <li class="bucket-item"><input type="checkbox" id="item-23"><label for="item-23"><svg class="heart-icon" viewBox="0 0 32 29"><path d="M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z"/></svg><span class="txt">롯데월드</span></label></li>
-      <li class="bucket-item"><input type="checkbox" id="item-24"><label for="item-24"><svg class="heart-icon" viewBox="0 0 32 29"><path d="M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z"/></svg><span class="txt">아쿠아리움</span></label></li>
-      <li class="bucket-item"><input type="checkbox" id="item-25"><label for="item-25"><svg class="heart-icon" viewBox="0 0 32 29"><path d="M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z"/></svg><span class="txt">서울대공원·과천 나들이</span></label></li>
-      <li class="bucket-item"><input type="checkbox" id="item-26"><label for="item-26"><svg class="heart-icon" viewBox="0 0 32 29"><path d="M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z"/></svg><span class="txt">야구장 데이트</span></label></li>
-      <li class="bucket-item"><input type="checkbox" id="item-27"><label for="item-27"><svg class="heart-icon" viewBox="0 0 32 29"><path d="M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z"/></svg><span class="txt">미술관·전시 자주 보러 다니기</span></label></li>
+      <li class="bucket-item"><input type="checkbox" id="item-13"><label for="item-13"><svg class="heart-icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="txt">국립현대미술관</span></label></li>
+      <li class="bucket-item"><input type="checkbox" id="item-14"><label for="item-14"><svg class="heart-icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="txt">경복궁</span></label></li>
+      <li class="bucket-item"><input type="checkbox" id="item-15"><label for="item-15"><svg class="heart-icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="txt">창경궁</span></label></li>
+      <li class="bucket-item"><input type="checkbox" id="item-16"><label for="item-16"><svg class="heart-icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="txt">한강에서 야경 보면서 산책하기</span></label></li>
+      <li class="bucket-item"><input type="checkbox" id="item-17"><label for="item-17"><svg class="heart-icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="txt">어쩌다 산책</span></label></li>
+      <li class="bucket-item"><input type="checkbox" id="item-18"><label for="item-18"><svg class="heart-icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="txt">마로니에공원</span></label></li>
+      <li class="bucket-item"><input type="checkbox" id="item-19"><label for="item-19"><svg class="heart-icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="txt">노을 예쁜 곳 찾아가서 같이 사진 찍기</span></label></li>
+      <li class="bucket-item"><input type="checkbox" id="item-20"><label for="item-20"><svg class="heart-icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="txt">예술가의집</span></label></li>
+      <li class="bucket-item"><input type="checkbox" id="item-21"><label for="item-21"><svg class="heart-icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="txt">낙산공원</span></label></li>
+      <li class="bucket-item"><input type="checkbox" id="item-22"><label for="item-22"><svg class="heart-icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="txt">남산타워 가서 같이 자물쇠 채우기</span></label></li>
+      <li class="bucket-item"><input type="checkbox" id="item-23"><label for="item-23"><svg class="heart-icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="txt">롯데월드</span></label></li>
+      <li class="bucket-item"><input type="checkbox" id="item-24"><label for="item-24"><svg class="heart-icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="txt">아쿠아리움</span></label></li>
+      <li class="bucket-item"><input type="checkbox" id="item-25"><label for="item-25"><svg class="heart-icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="txt">서울대공원·과천 나들이</span></label></li>
+      <li class="bucket-item"><input type="checkbox" id="item-26"><label for="item-26"><svg class="heart-icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="txt">야구장 데이트</span></label></li>
+      <li class="bucket-item"><input type="checkbox" id="item-27"><label for="item-27"><svg class="heart-icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="txt">미술관·전시 자주 보러 다니기</span></label></li>
     </ul>
   </section>
 
-  <section class="category" id="travel" data-section>
-    <div class="category-header">
-      <h2><span class="cat-emoji">✈️</span> 같이 여행하기</h2>
-      <p class="cat-progress"><span class="done">0</span>/<span class="total">12</span> 완료</p>
+  <section class="category container" id="travel" data-section data-label="여행" data-emoji="✈️">
+    <div class="category-header reveal">
+      <div class="category-heading">
+        <p class="eyebrow"><span class="cat-no">03</span>Travel</p>
+        <h2><span class="cat-emoji" aria-hidden="true">✈️</span> 같이 여행하기</h2>
+      </div>
+      <div class="cat-progress-wrap">
+        <p class="cat-progress"><span class="done">0</span>/<span class="total">12</span> 완료</p>
+        <span class="cat-bar" aria-hidden="true"><span class="cat-bar-fill"></span></span>
+      </div>
     </div>
 
-    <p class="section-subhead">여행 다짐</p>
+    <h3 class="section-subhead">여행 다짐</h3>
     <ul class="bucket-list">
-      <li class="bucket-item"><input type="checkbox" id="item-28"><label for="item-28"><svg class="heart-icon" viewBox="0 0 32 29"><path d="M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z"/></svg><span class="txt">해외여행 자주 다니기</span></label></li>
-      <li class="bucket-item"><input type="checkbox" id="item-30"><label for="item-30"><svg class="heart-icon" viewBox="0 0 32 29"><path d="M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z"/></svg><span class="txt">국내 여기저기 여행 다니기</span></label></li>
-      <li class="bucket-item"><input type="checkbox" id="item-31"><label for="item-31"><svg class="heart-icon" viewBox="0 0 32 29"><path d="M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z"/></svg><span class="txt">가끔 즉흥적으로 여행이나 호캉스 가기</span></label></li>
-      <li class="bucket-item"><input type="checkbox" id="item-33"><label for="item-33"><svg class="heart-icon" viewBox="0 0 32 29"><path d="M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z"/></svg><span class="txt">매년 같이 새로운 곳 하나씩 여행하기</span></label></li>
+      <li class="bucket-item"><input type="checkbox" id="item-28"><label for="item-28"><svg class="heart-icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="txt">해외여행 자주 다니기</span></label></li>
+      <li class="bucket-item"><input type="checkbox" id="item-30"><label for="item-30"><svg class="heart-icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="txt">국내 여기저기 여행 다니기</span></label></li>
+      <li class="bucket-item"><input type="checkbox" id="item-31"><label for="item-31"><svg class="heart-icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="txt">가끔 즉흥적으로 여행이나 호캉스 가기</span></label></li>
+      <li class="bucket-item"><input type="checkbox" id="item-33"><label for="item-33"><svg class="heart-icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="txt">매년 같이 새로운 곳 하나씩 여행하기</span></label></li>
     </ul>
 
-    <p class="section-subhead section-subhead--spaced">가보고 싶은 여행지</p>
+    <h3 class="section-subhead section-subhead--spaced">가보고 싶은 여행지</h3>
     <ul class="bucket-list destination-grid">
       <li class="bucket-item destination-card">
         <input type="checkbox" id="item-47">
         <label for="item-47">
-          <span class="dest-thumb dest-thumb--japan"><span class="dest-flag">🇯🇵</span></span>
+          <span class="dest-thumb"><img src="assets/travel/japan.jpg" alt="일본 풍경" loading="lazy" decoding="async"><span class="dest-flag">🇯🇵</span></span>
           <span class="dest-body">
             <span class="dest-name">Japan</span>
             <span class="dest-desc">도쿄·오사카 같이 여행하기</span>
@@ -112,7 +180,7 @@
       <li class="bucket-item destination-card">
         <input type="checkbox" id="item-46">
         <label for="item-46">
-          <span class="dest-thumb dest-thumb--vancouver"><span class="dest-flag">🇨🇦</span></span>
+          <span class="dest-thumb"><img src="assets/travel/vancouver.jpg" alt="밴쿠버 풍경" loading="lazy" decoding="async"><span class="dest-flag">🇨🇦</span></span>
           <span class="dest-body">
             <span class="dest-name">Vancouver</span>
             <span class="dest-desc">내가 좋아했던 곳 같이 돌아보기</span>
@@ -123,7 +191,7 @@
       <li class="bucket-item destination-card">
         <input type="checkbox" id="item-52">
         <label for="item-52">
-          <span class="dest-thumb dest-thumb--london"><span class="dest-flag">🇬🇧</span></span>
+          <span class="dest-thumb"><img src="assets/travel/london.jpg" alt="런던 풍경" loading="lazy" decoding="async"><span class="dest-flag">🇬🇧</span></span>
           <span class="dest-body">
             <span class="dest-name">London</span>
             <span class="dest-desc">런던 같이 여행하기</span>
@@ -134,7 +202,7 @@
       <li class="bucket-item destination-card">
         <input type="checkbox" id="item-51">
         <label for="item-51">
-          <span class="dest-thumb dest-thumb--guam"><span class="dest-flag">🇬🇺</span></span>
+          <span class="dest-thumb"><img src="assets/travel/guam.jpg" alt="괌 풍경" loading="lazy" decoding="async"><span class="dest-flag">🇬🇺</span></span>
           <span class="dest-body">
             <span class="dest-name">Guam</span>
             <span class="dest-desc">리조트에서 여유롭게 휴양하기</span>
@@ -145,7 +213,7 @@
       <li class="bucket-item destination-card">
         <input type="checkbox" id="item-50">
         <label for="item-50">
-          <span class="dest-thumb dest-thumb--elnido"><span class="dest-flag">🇵🇭</span></span>
+          <span class="dest-thumb"><img src="assets/travel/elnido.jpg" alt="엘니도 풍경" loading="lazy" decoding="async"><span class="dest-flag">🇵🇭</span></span>
           <span class="dest-body">
             <span class="dest-name">El Nido</span>
             <span class="dest-desc">섬 투어하고 에메랄드빛 바다 즐기기</span>
@@ -156,7 +224,7 @@
       <li class="bucket-item destination-card">
         <input type="checkbox" id="item-53">
         <label for="item-53">
-          <span class="dest-thumb dest-thumb--switzerland"><span class="dest-flag">🇨🇭</span></span>
+          <span class="dest-thumb"><img src="assets/travel/switzerland.jpg" alt="스위스 풍경" loading="lazy" decoding="async"><span class="dest-flag">🇨🇭</span></span>
           <span class="dest-body">
             <span class="dest-name">Switzerland</span>
             <span class="dest-desc">알프스 마을 구경하고 산에 올라가서 풍경 보기</span>
@@ -167,7 +235,7 @@
       <li class="bucket-item destination-card">
         <input type="checkbox" id="item-49">
         <label for="item-49">
-          <span class="dest-thumb dest-thumb--newyork"><span class="dest-flag">🇺🇸</span></span>
+          <span class="dest-thumb"><img src="assets/travel/newyork.jpg" alt="뉴욕 풍경" loading="lazy" decoding="async"><span class="dest-flag">🇺🇸</span></span>
           <span class="dest-body">
             <span class="dest-name">New York</span>
             <span class="dest-desc">크리스마스 시즌에 같이 가보기</span>
@@ -178,7 +246,7 @@
       <li class="bucket-item destination-card">
         <input type="checkbox" id="item-48">
         <label for="item-48">
-          <span class="dest-thumb dest-thumb--jeju"><span class="dest-flag">🇰🇷</span></span>
+          <span class="dest-thumb"><img src="assets/travel/jeju.jpg" alt="제주 풍경" loading="lazy" decoding="async"><span class="dest-flag">🇰🇷</span></span>
           <span class="dest-body">
             <span class="dest-name">Jeju</span>
             <span class="dest-desc">렌터카 타고 드라이브 여행하기</span>
@@ -189,48 +257,121 @@
     </ul>
 
     <div class="add-destination-card">
-      <span class="add-destination-icon">＋</span>
+      <span class="add-destination-icon" aria-hidden="true">＋</span>
       <span class="add-destination-text">둘이 가고 싶은 여행지 하나씩 추가해보기</span>
     </div>
   </section>
 
-  <section class="category" id="daily" data-section>
-    <div class="category-header">
-      <h2><span class="cat-emoji">🏠</span> 같이 만들어보고 싶은 일상</h2>
-      <p class="cat-progress"><span class="done">0</span>/<span class="total">8</span> 완료</p>
+  <section class="category container" id="daily" data-section data-label="일상" data-emoji="🏠">
+    <div class="category-header reveal">
+      <div class="category-heading">
+        <p class="eyebrow"><span class="cat-no">04</span>Daily Life</p>
+        <h2><span class="cat-emoji" aria-hidden="true">🏠</span> 같이 만들어보고 싶은 일상</h2>
+      </div>
+      <div class="cat-progress-wrap">
+        <p class="cat-progress"><span class="done">0</span>/<span class="total">8</span> 완료</p>
+        <span class="cat-bar" aria-hidden="true"><span class="cat-bar-fill"></span></span>
+      </div>
     </div>
     <ul class="bucket-list">
-      <li class="bucket-item"><input type="checkbox" id="item-34"><label for="item-34"><svg class="heart-icon" viewBox="0 0 32 29"><path d="M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z"/></svg><span class="txt">강아지 키우기</span></label></li>
-      <li class="bucket-item"><input type="checkbox" id="item-35"><label for="item-35"><svg class="heart-icon" viewBox="0 0 32 29"><path d="M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z"/></svg><span class="txt">저녁에 같이 강아지 산책시키기</span></label></li>
-      <li class="bucket-item"><input type="checkbox" id="item-36"><label for="item-36"><svg class="heart-icon" viewBox="0 0 32 29"><path d="M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z"/></svg><span class="txt">주말에 같이 장 보고 요리하기</span></label></li>
-      <li class="bucket-item"><input type="checkbox" id="item-37"><label for="item-37"><svg class="heart-icon" viewBox="0 0 32 29"><path d="M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z"/></svg><span class="txt">서로 취향 담아서 공간 꾸며보기</span></label></li>
-      <li class="bucket-item"><input type="checkbox" id="item-38"><label for="item-38"><svg class="heart-icon" viewBox="0 0 32 29"><path d="M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z"/></svg><span class="txt">집에 영화·게임 등을 즐길 수 있는 취미 공간 만들기</span></label></li>
-      <li class="bucket-item"><input type="checkbox" id="item-39"><label for="item-39"><svg class="heart-icon" viewBox="0 0 32 29"><path d="M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z"/></svg><span class="txt">퇴근 후 같이 저녁 먹으면서 하루 이야기하기</span></label></li>
-      <li class="bucket-item"><input type="checkbox" id="item-40"><label for="item-40"><svg class="heart-icon" viewBox="0 0 32 29"><path d="M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z"/></svg><span class="txt">자기 전에 같이 누워서 이런저런 이야기하기</span></label></li>
-      <li class="bucket-item"><input type="checkbox" id="item-41"><label for="item-41"><svg class="heart-icon" viewBox="0 0 32 29"><path d="M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z"/></svg><span class="txt">크리스마스나 명절 같은 날 둘만의 전통 만들기</span></label></li>
+      <li class="bucket-item"><input type="checkbox" id="item-34"><label for="item-34"><svg class="heart-icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="txt">강아지 키우기</span></label></li>
+      <li class="bucket-item"><input type="checkbox" id="item-35"><label for="item-35"><svg class="heart-icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="txt">저녁에 같이 강아지 산책시키기</span></label></li>
+      <li class="bucket-item"><input type="checkbox" id="item-36"><label for="item-36"><svg class="heart-icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="txt">주말에 같이 장 보고 요리하기</span></label></li>
+      <li class="bucket-item"><input type="checkbox" id="item-37"><label for="item-37"><svg class="heart-icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="txt">서로 취향 담아서 공간 꾸며보기</span></label></li>
+      <li class="bucket-item"><input type="checkbox" id="item-38"><label for="item-38"><svg class="heart-icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="txt">집에 영화·게임 등을 즐길 수 있는 취미 공간 만들기</span></label></li>
+      <li class="bucket-item"><input type="checkbox" id="item-39"><label for="item-39"><svg class="heart-icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="txt">퇴근 후 같이 저녁 먹으면서 하루 이야기하기</span></label></li>
+      <li class="bucket-item"><input type="checkbox" id="item-40"><label for="item-40"><svg class="heart-icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="txt">자기 전에 같이 누워서 이런저런 이야기하기</span></label></li>
+      <li class="bucket-item"><input type="checkbox" id="item-41"><label for="item-41"><svg class="heart-icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="txt">크리스마스나 명절 같은 날 둘만의 전통 만들기</span></label></li>
     </ul>
   </section>
 
-  <section class="category" id="future" data-section>
-    <div class="category-header">
-      <h2><span class="cat-emoji">🌱</span> 같이 만들어가고 싶은 미래</h2>
-      <p class="cat-progress"><span class="done">0</span>/<span class="total">4</span> 완료</p>
+  <section class="category container" id="future" data-section data-label="미래" data-emoji="🌱">
+    <div class="category-header reveal">
+      <div class="category-heading">
+        <p class="eyebrow"><span class="cat-no">05</span>Our Future</p>
+        <h2><span class="cat-emoji" aria-hidden="true">🌱</span> 같이 만들어가고 싶은 미래</h2>
+      </div>
+      <div class="cat-progress-wrap">
+        <p class="cat-progress"><span class="done">0</span>/<span class="total">4</span> 완료</p>
+        <span class="cat-bar" aria-hidden="true"><span class="cat-bar-fill"></span></span>
+      </div>
     </div>
     <ul class="bucket-list">
-      <li class="bucket-item"><input type="checkbox" id="item-42"><label for="item-42"><svg class="heart-icon" viewBox="0 0 32 29"><path d="M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z"/></svg><span class="txt">힘든 일이 있을 때 서로 제일 먼저 찾는 사이 되기</span></label></li>
-      <li class="bucket-item"><input type="checkbox" id="item-43"><label for="item-43"><svg class="heart-icon" viewBox="0 0 32 29"><path d="M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z"/></svg><span class="txt">서로 새로운 취미 하나씩 같이 배워보기</span></label></li>
-      <li class="bucket-item"><input type="checkbox" id="item-44"><label for="item-44"><svg class="heart-icon" viewBox="0 0 32 29"><path d="M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z"/></svg><span class="txt">둘이 장기적인 목표를 세우고 하나씩 이루기</span></label></li>
-      <li class="bucket-item"><input type="checkbox" id="item-45"><label for="item-45"><svg class="heart-icon" viewBox="0 0 32 29"><path d="M16 28.5C16 28.5 1 19.6 1 9.7C1 4.9 4.8 1 9.6 1C12.4 1 14.9 2.3 16 4.4C17.1 2.3 19.6 1 22.4 1C27.2 1 31 4.9 31 9.7C31 19.6 16 28.5 16 28.5Z"/></svg><span class="txt">연인이면서 제일 편한 친구 같은 사이 되기</span></label></li>
+      <li class="bucket-item"><input type="checkbox" id="item-42"><label for="item-42"><svg class="heart-icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="txt">힘든 일이 있을 때 서로 제일 먼저 찾는 사이 되기</span></label></li>
+      <li class="bucket-item"><input type="checkbox" id="item-43"><label for="item-43"><svg class="heart-icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="txt">서로 새로운 취미 하나씩 같이 배워보기</span></label></li>
+      <li class="bucket-item"><input type="checkbox" id="item-44"><label for="item-44"><svg class="heart-icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="txt">둘이 장기적인 목표를 세우고 하나씩 이루기</span></label></li>
+      <li class="bucket-item"><input type="checkbox" id="item-45"><label for="item-45"><svg class="heart-icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="txt">연인이면서 제일 편한 친구 같은 사이 되기</span></label></li>
     </ul>
   </section>
 
 </main>
 
+<section class="memories" id="memories" aria-labelledby="memories-title">
+  <div class="container">
+    <div class="memories-header reveal">
+      <p class="eyebrow">Our Memories</p>
+      <h2 id="memories-title">우리의 추억</h2>
+      <p class="memories-desc">함께 이룬 버킷리스트가 한 장씩 추억으로 쌓여요.</p>
+      <p class="memories-count" aria-live="polite"><span id="memory-count">0</span>개의 추억</p>
+    </div>
+    <ul class="memory-grid" id="memory-grid"></ul>
+    <div class="memory-empty" id="memory-empty">
+      <svg class="memory-empty-heart" aria-hidden="true"><use href="#i-heart"/></svg>
+      <p class="memory-empty-title">아직 기록된 추억이 없어요</p>
+      <p class="memory-empty-text">버킷리스트를 하나 완료하면 이곳에 추억 카드가 생겨요.</p>
+    </div>
+  </div>
+</section>
+
 <footer class="site-footer">
-  <p class="footer-heart">🤍</p>
+  <p class="footer-brand">Someday With You</p>
+  <p class="footer-heart" aria-hidden="true">🤍</p>
   <p class="footer-text">하나씩, 우리 속도대로 함께 채워가자</p>
   <p class="footer-credit">여행지 사진 출처: Wikimedia Commons (CC BY-SA)</p>
 </footer>
+
+<dialog class="memory-dialog" id="memory-dialog" aria-labelledby="memory-dialog-title">
+  <form class="memory-form" id="memory-form" method="dialog">
+    <div class="dialog-head">
+      <div>
+        <p class="eyebrow">Our Memory</p>
+        <h2 class="dialog-title" id="memory-dialog-title"></h2>
+      </div>
+      <button type="button" class="dialog-close" data-close aria-label="닫기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <label class="field">
+      <span class="field-label">함께 한 날</span>
+      <input type="date" id="memory-date" name="date">
+    </label>
+
+    <label class="field">
+      <span class="field-label">짧은 메모</span>
+      <textarea id="memory-note" name="note" rows="3" maxlength="200" placeholder="그날의 기분, 기억하고 싶은 순간을 적어 주세요"></textarea>
+      <span class="field-count"><span id="memory-note-count">0</span>/200</span>
+    </label>
+
+    <div class="field">
+      <span class="field-label">사진</span>
+      <div class="photo-field">
+        <img class="photo-preview" id="memory-photo-preview" alt="" hidden>
+        <div class="photo-actions">
+          <label class="btn btn-ghost btn-small photo-pick" for="memory-photo">사진 선택</label>
+          <input type="file" id="memory-photo" accept="image/*" class="sr-only">
+          <button type="button" class="btn btn-text btn-small" id="memory-photo-remove" hidden>사진 삭제</button>
+        </div>
+      </div>
+      <p class="field-hint" id="memory-photo-hint">사진과 메모는 지금 사용 중인 기기의 브라우저에 저장돼요.</p>
+    </div>
+
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-ghost" data-close>취소</button>
+      <button type="submit" class="btn btn-primary" id="memory-save">저장하기</button>
+    </div>
+  </form>
+</dialog>
 
 <script src="script.js"></script>
 </body>
