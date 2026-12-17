@@ -3,7 +3,29 @@
   const MEMORY_KEY = 'loveBucketListMemories';     // { "item-N": { date, note, hasPhoto } }
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  const checkboxes = Array.from(document.querySelectorAll('.bucket-list input[type="checkbox"]'));
+  // ---------- duplicate guard ----------
+  // Each bucket item must have a unique checkbox id (it keys saved progress) and each
+  // place a unique name. If a duplicate slips into the markup, keep the first one,
+  // drop the rest and warn, so counts and saved data are never doubled.
+  const placeKey = (item) => {
+    if (item.dataset.place) return 'place:' + item.dataset.place;
+    const nameEl = item.querySelector('.dest-name, .txt');
+    return nameEl ? 'name:' + nameEl.textContent.replace(/[\s·&.,]/g, '').toLowerCase() : null;
+  };
+  const seenIds = new Set();
+  const seenPlaces = new Set();
+  const checkboxes = Array.from(document.querySelectorAll('.bucket-list input[type="checkbox"]')).filter((cb) => {
+    const item = cb.closest('.bucket-item');
+    const key = placeKey(item);
+    if (seenIds.has(cb.id) || (key && seenPlaces.has(key))) {
+      console.warn('[Someday With You] 중복 항목을 건너뛰었어요:', cb.id, key);
+      item.remove();
+      return false;
+    }
+    seenIds.add(cb.id);
+    if (key) seenPlaces.add(key);
+    return true;
+  });
   const sections = Array.from(document.querySelectorAll('[data-section]'));
   const itemById = new Map(checkboxes.map((cb) => [cb.id, cb.closest('.bucket-item')]));
 
@@ -41,6 +63,7 @@
   const formatDate = (iso) => (iso ? iso.replace(/-/g, '.') : '');
 
   const getTitle = (item) => {
+    if (item.dataset.title) return item.dataset.title;
     const dest = item.querySelector('.dest-name');
     const txt = item.querySelector('.txt, .dest-desc');
     return dest ? `${dest.textContent} · ${txt.textContent}` : txt.textContent;
@@ -131,7 +154,7 @@
     foot.className = 'item-foot';
     foot.innerHTML = '<span class="item-date"></span><button type="button" class="memory-btn"></button>';
     foot.querySelector('.memory-btn').addEventListener('click', () => openEditor(cb.id));
-    item.appendChild(foot);
+    item.querySelector('label').after(foot);   // before any place links
   });
 
   function renderItem(cb) {
@@ -181,6 +204,8 @@
       const sectionDone = sectionBoxes.filter((cb) => cb.checked).length;
       const doneEl = section.querySelector('.cat-progress .done');
       if (doneEl) doneEl.textContent = sectionDone;
+      const totalEl = section.querySelector('.cat-progress .total');
+      if (totalEl) totalEl.textContent = sectionBoxes.length;
       const bar = section.querySelector('.cat-bar-fill');
       if (bar) bar.style.width = (sectionBoxes.length ? (sectionDone / sectionBoxes.length) * 100 : 0) + '%';
       const chipCount = document.querySelector(`[data-count="${section.id}"]`);
@@ -555,6 +580,23 @@
   window.addEventListener('hashchange', () => {
     if (filterFromHash()) applyFilters(true);
   });
+
+  // ---------- date routine: gentle "this week" hint ----------
+  // Alternates every week (Seoul ↔ drive). Purely a suggestion — nothing is enforced or saved.
+  (() => {
+    const cards = Array.from(document.querySelectorAll('[data-routine]'));
+    if (!cards.length) return;
+    const anchor = new Date(2026, 0, 5);   // a Monday; week of 2026-01-05 = Seoul week
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const weeks = Math.floor(Math.round((today - anchor) / 86400000) / 7);
+    const turn = ((weeks % 2) + 2) % 2;
+    cards.forEach((card) => {
+      const isNow = Number(card.dataset.routine) === turn;
+      card.classList.toggle('is-now', isNow);
+      card.querySelector('.routine-now').hidden = !isNow;
+    });
+  })();
 
   // ---------- scroll reveal ----------
   document.querySelectorAll('.bucket-list').forEach((list) => {
